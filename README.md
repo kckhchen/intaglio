@@ -26,7 +26,7 @@ Intaglio scans your Obsidian vault, converts the notes you've marked as shared i
 | :--------------------------------------------------------------: | :------------------------------------------------------------: |
 | <img src="./assets/images/obsidian-demo.gif" width="380" alt=""> | <img src="./assets/images/jekyll-demo.gif" width="380" alt=""> |
 
-<p align="center"><a href="https://kckhchen.com/intaglio-demo/my-main-post/"><b>Read the Demo Blog Post</b></a></p>
+<p align="center"><a href="https://kckhchen.github.io/intaglio-demo/my-main-post/"><b>Read the Demo Blog Post</b></a></p>
 
 ## Features
 
