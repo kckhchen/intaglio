@@ -2,7 +2,14 @@
   "packages": {
     ".": {
       "release-type": "simple",
-      "extra-files": ["pyproject.toml"]
+      "extra-files": [
+        "pyproject.toml",
+        {
+          "type": "toml",
+          "path": "uv.lock",
+          "jsonpath": "$.package[?(@.name.value=='intaglio')].version"
+        }
+      ]
     }
   }
 }
