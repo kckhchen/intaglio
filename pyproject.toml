@@ -1,6 +1,6 @@
 [project]
 name = "intaglio"
-version = "1.4.0" # x-release-please-version
+version = "1.4.1" # x-release-please-version
 description = "Turn your Obsidian vault into a Jekyll site"
 readme = "README.md"
 requires-python = ">=3.10"
