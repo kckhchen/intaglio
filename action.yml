@@ -113,16 +113,15 @@ runs:
         token: ${{ inputs.token }}
         path: ${{ inputs.jekyll-dir }}
 
-    - uses: actions/setup-python@v5
-      with:
-        python-version: ${{ inputs.python-version }}
+    - uses: astral-sh/setup-uv@v5
 
     - name: Install Intaglio
       shell: bash
+      working-directory: ${{ github.action_path }}
       run: |
-        # pinned deps first, then the package itself without re-resolving them
-        pip install --quiet -r "${{ github.action_path }}/requirements.txt"
-        pip install --quiet --no-deps "${{ github.action_path }}"
+        # exact versions come from uv.lock
+        uv sync --frozen --no-dev --no-editable --quiet --python '${{ inputs.python-version }}'
+        echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
     - name: Require explicit dates
       if: inputs.require-date == 'true'
