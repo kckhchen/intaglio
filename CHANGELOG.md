@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.1](https://github.com/kckhchen/intaglio/compare/v1.4.0...v1.4.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **action:** fall back to github.token and update actions ([b63fc91](https://github.com/kckhchen/intaglio/commit/b63fc91d5c9872cbba6577e2f7b14bcd47976f64))
+* **action:** pin setup-uv to v10.4.2 ([f63ed62](https://github.com/kckhchen/intaglio/commit/f63ed6260aa0257d851c52202b64695082402528))
+
 ## [1.4.0](https://github.com/kckhchen/intaglio/compare/v1.3.1...v1.4.0) (2026-08-26)
 
 
