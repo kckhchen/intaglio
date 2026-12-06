@@ -97,7 +97,7 @@ outputs:
 runs:
   using: composite
   steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with: { path: "${{ inputs.vault-dir }}" }
 
     - name: Check configuration
@@ -107,20 +107,23 @@ runs:
         echo "::error::jekyll-repo is required — your vault and Jekyll site must be separate repositories."
         exit 1
 
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         repository: ${{ inputs.jekyll-repo }}
-        token: ${{ inputs.token }}
+        token: ${{ inputs.token || github.token }}
         path: ${{ inputs.jekyll-dir }}
 
-    - uses: astral-sh/setup-uv@v5
+    - uses: astral-sh/setup-uv@v10
+      with: { enable-cache: false }
 
     - name: Install Intaglio
       shell: bash
       working-directory: ${{ github.action_path }}
+      env:
+        PYTHON_VERSION: ${{ inputs.python-version }}
       run: |
         # exact versions come from uv.lock
-        uv sync --frozen --no-dev --no-editable --quiet --python '${{ inputs.python-version }}'
+        uv sync --frozen --no-dev --no-editable --quiet --python "$PYTHON_VERSION"
         echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
     - name: Require explicit dates
