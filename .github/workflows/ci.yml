@@ -20,19 +20,18 @@ jobs:
         python-version: ["3.10", "3.13", "3.14"]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: ${{ matrix.python-version }}
-          enable-cache: true
       - run: uv sync --locked
       - run: uv run make check
 
   package:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: "3.10"
 
@@ -64,3 +63,26 @@ jobs:
         run: |
           uv sync --frozen --no-dev --no-editable --python 3.13
           "$RUNNER_TEMP/action-env/bin/intaglio" --version
+
+  action:
+    # runs action.yml itself against the public demo site, without pushing
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: intaglio }
+
+      - id: sync
+        uses: ./intaglio
+        with:
+          jekyll-repo: kckhchen/intaglio-demo
+          mode: none
+          require-date: "false"
+
+      - name: Check outputs
+        env:
+          CHANGED: ${{ steps.sync.outputs.changed }}
+          POSTS: ${{ steps.sync.outputs.posts-written }}
+        run: |
+          echo "changed=$CHANGED posts=$POSTS"
+          test -n "$CHANGED"
+          test -n "$POSTS"
