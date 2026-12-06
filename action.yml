@@ -113,7 +113,7 @@ runs:
         token: ${{ inputs.token || github.token }}
         path: ${{ inputs.jekyll-dir }}
 
-    - uses: astral-sh/setup-uv@v10
+    - uses: astral-sh/setup-uv@v10.4.2
       with: { enable-cache: false }
 
     - name: Install Intaglio
